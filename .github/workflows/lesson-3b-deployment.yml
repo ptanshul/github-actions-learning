@@ -1,0 +1,50 @@
+
+name: Lesson 3B - Secure Deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+
+  build:
+    name: Build Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build application
+        run: echo "Application build successful"
+
+  deploy:
+    name: Deploy to Staging
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify deployment credential
+        env:
+          DEPLOY_TOKEN: ${{ secrets.STAGING_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$DEPLOY_TOKEN" ]; then
+            echo "ERROR: Deployment token missing"
+            exit 1
+          fi
+
+          echo "Deployment credential verified"
+
+      - name: Simulate authentication
+        env:
+          DEPLOY_TOKEN: ${{ secrets.STAGING_DEPLOY_TOKEN }}
+        run: |
+          echo "Authenticating with staging server..."
+          echo "Authentication successful"
+
+      - name: Deploy application
+        run: |
+          echo "Deploying application..."
+          echo "Staging deployment successful"
