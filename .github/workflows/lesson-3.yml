@@ -1,0 +1,31 @@
+
+name: Lesson 3 - Variables and Secrets
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  security-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display application environment
+        run: echo "Environment is $APP_ENV"
+        env:
+          APP_ENV: ${{ vars.APP_ENV }}
+
+      - name: Check secret availability
+        run: |
+          if [ -n "$DEMO_TOKEN" ]; then
+            echo "Secret is available"
+          else
+            echo "Secret is missing"
+            exit 1
+          fi
+        env:
+          DEMO_TOKEN: ${{ secrets.DEMO_API_TOKEN }}
+
+      - name: Display security confirmation
+        run: echo "Credential check completed"
